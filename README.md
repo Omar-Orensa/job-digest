@@ -8,17 +8,6 @@ I built it to replace hours of scrolling job boards: it runs every day on GitHub
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Job board APIs and RSS<br/>+ company ATS boards] --> B[Normalize + dedupe<br/>across sources and history]
-    B --> C[Rule filters<br/>seniority, years, location, job type]
-    C --> D[LLM scoring vs CV<br/>Claude Haiku 4.5, cached]
-    D --> E[Fit computed in code<br/>+ selection ladder L0 to L5]
-    E --> F[Apply-link resolution<br/>+ live link checks]
-    F --> G[PDF digest<br/>Jinja2 + WeasyPrint]
-    G --> H[Gmail SMTP email<br/>+ alerts + weekly status]
-```
-
 1. **Collect:** fetches postings from aggregator APIs and RSS feeds plus companies' own applicant-tracking boards. Each source is isolated, so one failing source never breaks the run.
 2. **Clean:** normalizes every posting, merges the same job listed on several boards, and drops anything already sent.
 3. **Filter:** rule-based filters remove senior roles, 3+ years requirements, location exclusions, unpaid and part-time jobs.
