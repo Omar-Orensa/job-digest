@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.workingnomads.com/job/go/401/",
+    "title": "AI Engineer",
+    "company_name": "Rho",
+    "category_name": "Development",
+    "tags": "python,llm",
+    "location": "Time zone: CET (+/- 3 hours)",
+    "pub_date": "2026-10-04T06:00:00-04:00",
+    "description": "<p>Build LLM apps in Python.</p>"
+  },
+  {
+    "url": "https://www.workingnomads.com/job/go/402/",
+    "title": "Backend Developer",
+    "company_name": "Sigma India",
+    "category_name": "Development",
+    "tags": "java",
+    "location": "Anywhere in India",
+    "pub_date": "2026-10-04T06:00:00-04:00",
+    "description": "<p>Java.</p>"
+  }
+]

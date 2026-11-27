@@ -1,0 +1,49 @@
+{
+  "00-warning": "fixture",
+  "0-legal-notice": "fixture",
+  "job-count": 3,
+  "jobs": [
+    {
+      "id": 101,
+      "url": "https://remotive.com/remote-jobs/ai-ml/junior-ml-engineer-101",
+      "title": "Junior ML Engineer",
+      "company_name": "Delta AI",
+      "category": "AI / ML",
+      "tags": [
+        "python",
+        "pytorch"
+      ],
+      "job_type": "full_time",
+      "publication_date": "2026-10-03T10:00:00",
+      "candidate_required_location": "Worldwide",
+      "salary": "$40k - $60k",
+      "description": "<p>0-2 years of experience with Python and PyTorch.</p>"
+    },
+    {
+      "id": 102,
+      "url": "https://remotive.com/remote-jobs/software-dev/backend-engineer-102",
+      "title": "Backend Engineer",
+      "company_name": "US Only Co",
+      "category": "Software Development",
+      "tags": [],
+      "job_type": "full_time",
+      "publication_date": "2026-10-04T09:00:00",
+      "candidate_required_location": "USA",
+      "salary": "",
+      "description": "<p>APIs.</p>"
+    },
+    {
+      "id": 103,
+      "url": "https://remotive.com/remote-jobs/software-dev/junior-backend-engineer-103",
+      "title": "Junior Backend Engineer",
+      "company_name": "Beta Corp, Inc.",
+      "category": "Software Development",
+      "tags": [],
+      "job_type": "full_time",
+      "publication_date": "2026-10-03T09:00:00",
+      "candidate_required_location": "EMEA",
+      "salary": "",
+      "description": "<p>FastAPI.</p>"
+    }
+  ]
+}

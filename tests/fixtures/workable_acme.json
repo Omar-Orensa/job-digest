@@ -1,0 +1,166 @@
+{
+  "name": "Acme",
+  "description": "<p>We build software.</p>",
+  "jobs": [
+    {
+      "title": "Junior Backend Engineer",
+      "shortcode": "W1",
+      "code": "",
+      "employment_type": "Full-time",
+      "telecommuting": false,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/W1",
+      "shortlink": "https://apply.workable.com/j/W1",
+      "application_url": "https://apply.workable.com/j/W1/apply",
+      "published_on": "2026-10-02",
+      "created_at": "2026-10-02",
+      "country": "Egypt",
+      "city": "Cairo",
+      "state": "",
+      "education": "",
+      "experience": "Entry level",
+      "function": "Engineering",
+      "industry": "Computer Software",
+      "locations": [
+        {
+          "country": "Egypt",
+          "countryCode": "",
+          "city": "Cairo",
+          "region": "",
+          "hidden": false
+        }
+      ],
+      "description": "<p>Hybrid: three days a week in our Cairo office.</p>",
+      "requirements": "<ul><li>Python</li><li>SQL</li></ul>",
+      "benefits": ""
+    },
+    {
+      "title": "Junior AI Engineer",
+      "shortcode": "W2",
+      "code": "",
+      "employment_type": "Full-time",
+      "telecommuting": false,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/W2",
+      "shortlink": "https://apply.workable.com/j/W2",
+      "application_url": "https://apply.workable.com/j/W2/apply",
+      "published_on": "2026-10-01",
+      "created_at": "2026-10-01",
+      "country": "Egypt",
+      "city": "Giza",
+      "state": "",
+      "education": "",
+      "experience": "Entry level",
+      "function": "Engineering",
+      "industry": "Computer Software",
+      "locations": [
+        {
+          "country": "Egypt",
+          "countryCode": "",
+          "city": "Giza",
+          "region": "",
+          "hidden": false
+        }
+      ],
+      "description": "<p>Build ML features with PyTorch.</p>",
+      "requirements": "<ul><li>Python</li><li>SQL</li></ul>",
+      "benefits": ""
+    },
+    {
+      "title": "Junior API Developer",
+      "shortcode": "W3",
+      "code": "",
+      "employment_type": "Full-time",
+      "telecommuting": true,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/W3",
+      "shortlink": "https://apply.workable.com/j/W3",
+      "application_url": "https://apply.workable.com/j/W3/apply",
+      "published_on": "2026-10-02",
+      "created_at": "2026-10-02",
+      "country": "Egypt",
+      "city": "Cairo",
+      "state": "",
+      "education": "",
+      "experience": "Entry level",
+      "function": "Engineering",
+      "industry": "Computer Software",
+      "locations": [
+        {
+          "country": "Egypt",
+          "countryCode": "",
+          "city": "Cairo",
+          "region": "",
+          "hidden": false
+        }
+      ],
+      "description": "<p>Remote within Egypt. Python and FastAPI.</p>",
+      "requirements": "<ul><li>Python</li><li>SQL</li></ul>",
+      "benefits": ""
+    },
+    {
+      "title": "Backend Engineer",
+      "shortcode": "W4",
+      "code": "",
+      "employment_type": "Full-time",
+      "telecommuting": false,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/W4",
+      "shortlink": "https://apply.workable.com/j/W4",
+      "application_url": "https://apply.workable.com/j/W4/apply",
+      "published_on": "2026-10-02",
+      "created_at": "2026-10-02",
+      "country": "Saudi Arabia",
+      "city": "Riyadh",
+      "state": "",
+      "education": "",
+      "experience": "Entry level",
+      "function": "Engineering",
+      "industry": "Computer Software",
+      "locations": [
+        {
+          "country": "Saudi Arabia",
+          "countryCode": "",
+          "city": "Riyadh",
+          "region": "",
+          "hidden": false
+        }
+      ],
+      "description": "<p>Work from our Riyadh office.</p>",
+      "requirements": "<ul><li>Python</li><li>SQL</li></ul>",
+      "benefits": ""
+    },
+    {
+      "title": "Junior Python Developer",
+      "shortcode": "W5",
+      "code": "",
+      "employment_type": "Full-time",
+      "telecommuting": false,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/W5",
+      "shortlink": "https://apply.workable.com/j/W5",
+      "application_url": "https://apply.workable.com/j/W5/apply",
+      "published_on": "2024-06-01",
+      "created_at": "2024-06-01",
+      "country": "Egypt",
+      "city": "Cairo",
+      "state": "",
+      "education": "",
+      "experience": "Entry level",
+      "function": "Engineering",
+      "industry": "Computer Software",
+      "locations": [
+        {
+          "country": "Egypt",
+          "countryCode": "",
+          "city": "Cairo",
+          "region": "",
+          "hidden": false
+        }
+      ],
+      "description": "<p>Python services.</p>",
+      "requirements": "<ul><li>Python</li><li>SQL</li></ul>",
+      "benefits": ""
+    }
+  ]
+}

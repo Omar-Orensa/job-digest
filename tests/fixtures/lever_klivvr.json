@@ -1,0 +1,137 @@
+[
+  {
+    "id": "lv-1",
+    "text": "Junior Backend Engineer",
+    "categories": {
+      "commitment": "Full-time",
+      "location": "One Kattameya, Cairo",
+      "allLocations": [
+        "One Kattameya, Cairo"
+      ],
+      "team": "Engineering"
+    },
+    "country": "EG",
+    "createdAt": 1790845200000,
+    "workplaceType": "hybrid",
+    "descriptionPlain": "Build Python and FastAPI services.",
+    "lists": [
+      {
+        "text": "Requirements",
+        "content": "<li>Python</li><li>SQL</li>"
+      }
+    ],
+    "additionalPlain": "",
+    "hostedUrl": "https://jobs.lever.co/klivvr/lv-1",
+    "applyUrl": "https://jobs.lever.co/klivvr/lv-1/apply",
+    "salaryRange": {
+      "min": 30000,
+      "max": 45000,
+      "currency": "EGP",
+      "interval": "per-month-salary"
+    }
+  },
+  {
+    "id": "lv-2",
+    "text": "DevOps Engineer",
+    "categories": {
+      "commitment": "Full-time",
+      "location": "Mohandeseen, Giza",
+      "allLocations": [
+        "Mohandeseen, Giza"
+      ],
+      "team": "Engineering"
+    },
+    "country": "EG",
+    "createdAt": 1790931600000,
+    "workplaceType": "onsite",
+    "descriptionPlain": "Build Python and FastAPI services.",
+    "lists": [
+      {
+        "text": "Requirements",
+        "content": "<li>Python</li><li>SQL</li>"
+      }
+    ],
+    "additionalPlain": "",
+    "hostedUrl": "https://jobs.lever.co/klivvr/lv-2",
+    "applyUrl": "https://jobs.lever.co/klivvr/lv-2/apply",
+    "salaryRange": null
+  },
+  {
+    "id": "lv-3",
+    "text": "Senior Backend Engineer",
+    "categories": {
+      "commitment": "Full-time",
+      "location": "One Kattameya, Cairo",
+      "allLocations": [
+        "One Kattameya, Cairo"
+      ],
+      "team": "Engineering"
+    },
+    "country": "EG",
+    "createdAt": 1790931600000,
+    "workplaceType": "onsite",
+    "descriptionPlain": "Build Python and FastAPI services.",
+    "lists": [
+      {
+        "text": "Requirements",
+        "content": "<li>Python</li><li>SQL</li>"
+      }
+    ],
+    "additionalPlain": "",
+    "hostedUrl": "https://jobs.lever.co/klivvr/lv-3",
+    "applyUrl": "https://jobs.lever.co/klivvr/lv-3/apply",
+    "salaryRange": null
+  },
+  {
+    "id": "lv-4",
+    "text": "Junior Platform Engineer",
+    "categories": {
+      "commitment": "Full-time",
+      "location": "One Kattameya, Cairo",
+      "allLocations": [
+        "One Kattameya, Cairo"
+      ],
+      "team": "Engineering"
+    },
+    "country": "EG",
+    "createdAt": 1736499600000,
+    "workplaceType": "hybrid",
+    "descriptionPlain": "Build Python and FastAPI services.",
+    "lists": [
+      {
+        "text": "Requirements",
+        "content": "<li>Python</li><li>SQL</li>"
+      }
+    ],
+    "additionalPlain": "",
+    "hostedUrl": "https://jobs.lever.co/klivvr/lv-4",
+    "applyUrl": "https://jobs.lever.co/klivvr/lv-4/apply",
+    "salaryRange": null
+  },
+  {
+    "id": "lv-5",
+    "text": "Backend Developer",
+    "categories": {
+      "commitment": "Full-time",
+      "location": "Cairo",
+      "allLocations": [
+        "Cairo"
+      ],
+      "team": "Engineering"
+    },
+    "country": "EG",
+    "createdAt": 1790931600000,
+    "workplaceType": "unspecified",
+    "descriptionPlain": "This role is fully on-site in Cairo.",
+    "lists": [
+      {
+        "text": "Requirements",
+        "content": "<li>Python</li><li>SQL</li>"
+      }
+    ],
+    "additionalPlain": "",
+    "hostedUrl": "https://jobs.lever.co/klivvr/lv-5",
+    "applyUrl": "https://jobs.lever.co/klivvr/lv-5/apply",
+    "salaryRange": null
+  }
+]

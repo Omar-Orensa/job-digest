@@ -1,0 +1,166 @@
+# All patterns are Python regexes, matched case-insensitively against the job title
+# (company name removed) unless stated otherwise.
+
+# Titles that are never wanted, whatever else they say.
+exclude_title:
+  - '\bdata scien'
+  - '\bdata engineer'
+  - '\banalyst\b'
+  - '\b(trainer|tutor|annotat\w*|rater|labell?ing|labeler)\b'
+  - '\bevaluat(or|ion)\b'
+  - '\bexpression of interest\b'
+  - '\btalent (community|pool|network)\b'
+  - '\bfuture opportunit'
+  - '\bgeneral application\b'
+  - '\b(qa|sdet)\b'
+  - '\bquality assurance\b'
+  - '\btest(ing)? automation\b'
+  - '\bparticipants?\b'
+  - '\bstudy\b'
+  - '\bfuture position\b'
+
+# Hard seniority excludes.
+senior_title:
+  - '\b(senior|sr\.?|staff|lead|principal|head|director|manager|architect|vp|vice president|chief|distinguished|expert)\b'
+  - '\b(iii|iv)\b'
+  - '\b(engineer|developer)\s+[3-9]\b'
+
+# Allowed only as a stretch (scored lower, labeled).
+stretch_title:
+  - '\bii\b'
+  - '\b(engineer|developer)\s+2\b'
+  - '\bmid([\s-]level)?\b'
+
+junior_title:
+  - '\b(junior|jr\.?|entry[\s-]?level|entry|graduate|new grad|associate|intern|internship|trainee|apprentice|early[\s-]career|working student|werkstudent)\b'
+  - '\b(engineer|developer)\s+i\b'
+  - '\blevel\s*1\b'
+
+ai_title_strong:
+  - '\bmachine[\s-]?learning\b'
+  - '\bml\b'
+  - '\bdeep[\s-]?learning\b'
+  - '\bcomputer vision\b'
+  - '\bnlp\b'
+  - '\bllm\w*\b'
+  - '\bgen[\s-]?ai\b'
+  - '\bgenerative ai\b'
+  - '\b(ml|llm)ops\b'
+  - '\bartificial intelligence\b'
+
+# "AI" alone only counts together with an engineering role word (".ai" domains do not count).
+ai_title_weak: '(?<![.\w])ai\b'
+role_word: '\b(engineer|engineering|developer|intern|internship|graduate)\b'
+
+backend_title:
+  - '\bback[\s-]?end\b'
+  - '\bapi (engineer|developer)\b'
+  - '\b(spring|django|fastapi)\s+(engineer|developer)\b'
+  - '\bfull[\s-]?stack\b'
+  # Platform, cloud, DevOps, SRE and infrastructure engineering (added 2026-10-12): only with an engineering role word, so
+  # "Platform Product Manager" or "Cloud Sales" never match. The LLM still judges the fit.
+  - '^(?=.*\b(platform|cloud|dev[\s-]?ops|sre|site reliability|infrastructure)\b)(?=.*\b(engineer|engineering|developer)\b)'
+
+# Generic "Software Engineer" titles get a bucket from the job's tags (AI or backend
+# patterns above), never from the description or the company name.
+generic_swe_title:
+  - '\bsoftware (engineer|developer|engineering|development)\b'
+
+# Research titles get their bucket from the LLM too, through the same daily cap.
+research_title:
+  - '\bresearch (intern|engineer|scientist)\b'
+
+# Language titles (non-senior) get their bucket from the LLM, through the same daily cap.
+language_title:
+  - '(\b(golang|go(?![\w-])|python|java|node(\.?js)?|rails|php)\b|(?<!\w)\.net\b).*\b(developer|engineer)\b'
+
+# Data scientist titles are excluded unless the title or tags mention AI or ML: then the LLM decides.
+data_scientist_title: '\bdata scien'
+ai_ml_marker: '(?<![.\w])(ai|ml)\b|\bmachine[\s-]?learning\b|\bartificial intelligence\b'
+
+# Companies never shown (compared after normalizing the name, e.g. case and "Inc").
+blocked_companies:
+  - Your Personal AI
+
+# Structured employment types to drop (compared lowercase, spaces and dashes ignored).
+exclude_employment:
+  - parttime
+  - freelance
+  - volunteer
+
+# Your skills, for rule ranking (matched in title + description).
+skills:
+  - python
+  - java
+  - sql
+  - fastapi
+  - spring
+  - react
+  - postgres
+  - mongodb
+  - pytorch
+  - tensorflow
+  - scikit-learn
+  - docker
+  - kubernetes
+  - numpy
+  - neo4j
+  - rag
+  - llm
+  - microservices
+
+# ---- M4 rules (new sections; title lists above are unchanged) ----
+
+# Structured seniority fields (Himalayas `seniority`, Jobicy `jobLevel`), compared lowercase.
+# Rejected when every listed level is senior; labeled a stretch when every level is mid or senior.
+senior_levels: [senior, senior-level, director, manager, executive, lead, principal]
+mid_levels: [mid-level, midweight, mid, intermediate]
+
+# Description text meaning the role is unpaid ("unpaid leave" and similar benefits do not count).
+unpaid_description: '\bunpaid\b(?!\s+(leave|time off|vacation|holiday|overtime|break))'
+
+# Location classes, checked in this order against the structured location field.
+location:
+  worldwide:
+    - '\b(worldwide|world\s*wide)\b'
+    - '\banywhere\b(?!\s+in\s+(?!the world)\w)'   # "Anywhere in the World" yes, "Anywhere in India" no
+    - '\bglobal(ly)?\b'
+    - '\binternational(ly)?\b'
+  includes_egypt:
+    - '\begypt\b'
+    - '\bcairo\b'
+    - '\bmena\b'
+    - '\bmiddle east\b'
+    - '(?<!south\s)\bafrica\b'
+    - '\bemea\b'
+  # Bare "Remote" or nothing at all.
+  unknown: '\W*((fully |100% )?remote( first)?|remoto|telecommute)?\W*'
+  # A region named in the title ("ML Engineer - EMEA Remote") counts as open to Egypt when the location field
+  # is only a list of places, bare "Remote" or a timezone, unless the field uses restricting words.
+  title_region:
+    - '\bemea\b'
+    - '\bmena\b'
+    - '\bmiddle east\b'
+    - '(?<!south\s)\bafrica\b'
+  restricting_words: '\b(only|must|resid\w*|citizens?\w*|authori[sz]ed|eligible|right to work|work permit|w-?2)\b'
+
+# Timezone restrictions, searched in the title, location and description. A stated range is parsed in
+# code (Cairo is UTC+2, UTC+3 in summer): a range covering Cairo gives "Timezone fits, residency
+# unverified" (L4); a range excluding Cairo rejects the job.
+timezone_restriction:
+  - '\beuropean time\s*zones?\b'
+  - '\beu(rope)? time\s*zones?\b'
+  - '\b(cet|cest|eet|eest)\b'
+  - '\b(utc|gmt)\s*[+\-\u2212]\s*\d'
+  - '\btime\s*zone:'
+
+# Description phrases that limit hiring to places other than Egypt (checked unless the
+# location field already includes Egypt).
+location_red_flags:
+  - '\bmust (be )?(located|based|residing|reside|live|living) in (the )?(us|u\.s\.?|usa|united states|canada|uk|united kingdom|eu|europe|european union|latam|north america|australia|india)\b'
+  - '\b(authori[sz]ed|eligible|legally able) to work in (the )?(us|u\.s\.?|usa|united states|uk|united kingdom|canada|eu|europe|european union|australia)\b'
+  - '\bright to work in (the )?(us|usa|uk|united kingdom|eu|europe|canada|australia)\b'
+  - '\bw-?2\b'
+  - '\bsecurity clearance\b'
+  - '\bu\.?s\.? citizen(s|ship)?\b'
+  - '\beu work permit\b'

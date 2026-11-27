@@ -1,0 +1,42 @@
+{
+  "apiVersion": "fixture",
+  "jobCount": 2,
+  "jobs": [
+    {
+      "id": 301,
+      "url": "https://jobicy.com/jobs/301-machine-learning-engineer",
+      "jobTitle": "Machine Learning Engineer",
+      "companyName": "Mu",
+      "jobIndustry": [
+        "Data Science & Analytics"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobGeo": "EMEA",
+      "jobLevel": "Senior",
+      "pubDate": "2026-10-04T09:00:00+00:00",
+      "jobDescription": "<p>Models.</p>"
+    },
+    {
+      "id": 302,
+      "url": "https://jobicy.com/jobs/302-junior-machine-learning-engineer",
+      "jobTitle": "Junior Machine Learning Engineer",
+      "companyName": "Nu",
+      "jobIndustry": [
+        "Data Science & Analytics"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobGeo": "Anywhere",
+      "jobLevel": "Entry-Level, Junior",
+      "pubDate": "2026-10-04T09:00:00+00:00",
+      "salaryMin": 30000,
+      "salaryMax": 45000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly",
+      "jobDescription": "<p>Python and scikit-learn.</p>"
+    }
+  ]
+}

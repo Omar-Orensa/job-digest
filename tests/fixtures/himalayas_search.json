@@ -1,0 +1,296 @@
+{
+  "worldwide": {
+    "comments": "fixture",
+    "updatedAt": 1791190800,
+    "offset": 0,
+    "limit": 20,
+    "totalCount": 6,
+    "jobs": [
+      {
+        "title": "Machine Learning Engineer Intern",
+        "excerpt": "",
+        "companyName": "Acme AI",
+        "companySlug": "acme ai",
+        "companyLogo": "",
+        "employmentType": "Intern",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>Build models with PyTorch and Python. Docker is a plus.</p>",
+        "pubDate": "1791104400",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/acme-ai/jobs/ml-engineer-intern",
+        "guid": "https://himalayas.app/companies/acme-ai/jobs/ml-engineer-intern"
+      },
+      {
+        "title": "Junior Backend Engineer (Remote)",
+        "excerpt": "",
+        "companyName": "Beta Corp",
+        "companySlug": "beta corp",
+        "companyLogo": "",
+        "employmentType": "Full Time",
+        "minSalary": 40000,
+        "maxSalary": 55000,
+        "salaryPeriod": "annual",
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>FastAPI, PostgreSQL, Docker and Kubernetes microservices.</p>",
+        "pubDate": "1791018000",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/beta-corp/jobs/junior-backend-engineer",
+        "guid": "https://himalayas.app/companies/beta-corp/jobs/junior-backend-engineer"
+      },
+      {
+        "title": "Senior Backend Engineer",
+        "excerpt": "",
+        "companyName": "Beta Corp",
+        "companySlug": "beta corp",
+        "companyLogo": "",
+        "employmentType": "Full Time",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>Work on things.</p>",
+        "pubDate": "1791104400",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/beta-corp/jobs/senior-backend-engineer",
+        "guid": "https://himalayas.app/companies/beta-corp/jobs/senior-backend-engineer"
+      },
+      {
+        "title": "AI Trainer - Python",
+        "excerpt": "",
+        "companyName": "Gig Labs",
+        "companySlug": "gig labs",
+        "companyLogo": "",
+        "employmentType": "Contractor",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>Work on things.</p>",
+        "pubDate": "1791190800",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/gig-labs/jobs/ai-trainer-python",
+        "guid": "https://himalayas.app/companies/gig-labs/jobs/ai-trainer-python"
+      },
+      {
+        "title": "Software Engineer",
+        "excerpt": "",
+        "companyName": "Gamma",
+        "companySlug": "gamma",
+        "companyLogo": "",
+        "employmentType": "Full Time",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [
+          "Software-Engineer",
+          "AI-Engineering",
+          "Machine-Learning-Engineer"
+        ],
+        "parentCategories": [],
+        "description": "<p>Machine learning pipelines, LLM features, PyTorch and RAG.</p>",
+        "pubDate": "1790931600",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/gamma/jobs/software-engineer-ml",
+        "guid": "https://himalayas.app/companies/gamma/jobs/software-engineer-ml"
+      },
+      {
+        "title": "AI Engineer",
+        "excerpt": "",
+        "companyName": "Old Co",
+        "companySlug": "old co",
+        "companyLogo": "",
+        "employmentType": "Full Time",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>Work on things.</p>",
+        "pubDate": "1787302800",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/old-co/jobs/stale-ai-engineer",
+        "guid": "https://himalayas.app/companies/old-co/jobs/stale-ai-engineer"
+      }
+    ]
+  },
+  "egypt": {
+    "comments": "fixture",
+    "updatedAt": 1791190800,
+    "offset": 0,
+    "limit": 20,
+    "totalCount": 5,
+    "jobs": [
+      {
+        "title": "Junior Backend Engineer (Remote)",
+        "excerpt": "",
+        "companyName": "Beta Corp",
+        "companySlug": "beta corp",
+        "companyLogo": "",
+        "employmentType": "Full Time",
+        "minSalary": 40000,
+        "maxSalary": 55000,
+        "salaryPeriod": "annual",
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>FastAPI, PostgreSQL, Docker and Kubernetes microservices.</p>",
+        "pubDate": "1791018000",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/beta-corp/jobs/junior-backend-engineer",
+        "guid": "https://himalayas.app/companies/beta-corp/jobs/junior-backend-engineer"
+      },
+      {
+        "title": "Backend Developer",
+        "excerpt": "",
+        "companyName": "Delta",
+        "companySlug": "delta",
+        "companyLogo": "",
+        "employmentType": "Part Time",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>Work on things.</p>",
+        "pubDate": "1791104400",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/delta/jobs/part-time-backend",
+        "guid": "https://himalayas.app/companies/delta/jobs/part-time-backend"
+      },
+      {
+        "title": "Junior Data Scientist",
+        "excerpt": "",
+        "companyName": "Epsilon",
+        "companySlug": "epsilon",
+        "companyLogo": "",
+        "employmentType": "Full Time",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>Work on things.</p>",
+        "pubDate": "1791104400",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/epsilon/jobs/data-scientist",
+        "guid": "https://himalayas.app/companies/epsilon/jobs/data-scientist"
+      },
+      {
+        "title": "Full-Stack Developer",
+        "excerpt": "",
+        "companyName": "Zeta",
+        "companySlug": "zeta",
+        "companyLogo": "",
+        "employmentType": "Full Time",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [
+          "Egypt",
+          "Saudi Arabia"
+        ],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>Spring Boot APIs and React.</p>",
+        "pubDate": "1790758800",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/zeta/jobs/fullstack-developer",
+        "guid": "https://himalayas.app/companies/zeta/jobs/fullstack-developer"
+      },
+      {
+        "title": "LLM Engineer II",
+        "excerpt": "",
+        "companyName": "Eta",
+        "companySlug": "eta",
+        "companyLogo": "",
+        "employmentType": "Full Time",
+        "minSalary": null,
+        "maxSalary": null,
+        "salaryPeriod": null,
+        "seniority": [
+          "Entry-level"
+        ],
+        "currency": "USD",
+        "locationRestrictions": [],
+        "timezoneRestrictions": [],
+        "categories": [],
+        "parentCategories": [],
+        "description": "<p>LLM apps in Python.</p>",
+        "pubDate": "1790672400",
+        "expiryDate": "1793782800",
+        "applicationLink": "https://himalayas.app/companies/eta/jobs/llm-engineer-ii",
+        "guid": "https://himalayas.app/companies/eta/jobs/llm-engineer-ii"
+      }
+    ]
+  }
+}

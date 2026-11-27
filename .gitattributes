@@ -1,0 +1,3 @@
+# State files are append-only JSONL written by both the workflow and local runs: keep both sides' lines
+# on merge or rebase instead of conflicting (readers key rows by id or date, so line order does not matter).
+state/*.jsonl merge=union

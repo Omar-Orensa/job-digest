@@ -1,0 +1,218 @@
+# Global switches
+paused: false              # true: every run exits immediately, nothing fetched or sent
+schedule_mode: dry-run     # scheduled workflow runs: dry-run (no email) | send (email once built); see README
+
+timezone: Africa/Cairo
+
+quotas:
+  ai: 3
+  backend: 2
+
+max_age_days: 30           # ignore postings older than this
+
+# Companies to leave out for a while (for example after a rejection with a re-apply limit). Through `until`
+# (a Cairo date, inclusive) their jobs are rejected from every source before any LLM call and their company
+# board is not fetched; from the next day on they come back by themselves. Matched by company name, ignoring
+# case, punctuation and legal endings, and also catching longer names that start with it ("Canonical Ubuntu").
+company_cooldowns:
+  - company: Example Corp
+    until: 2027-01-31
+    reason: example entry, a company with a re-apply limit
+
+# Fallback ladder (plan section 4.4). L0 strict, then relax in this order until quotas fill:
+# L1 older postings, L2 lower fit (never below the floor: 50, or 40 for entry level), L3 stretch (~2 yrs /
+# II / mid), L4 unverified eligibility or timezone-only fit, L5 fill empty slots from the other bucket.
+# At most 2 relaxations per job;
+# if fewer than 5 jobs qualify, fewer are sent and the alert fires.
+selection:
+  strict_max_age_days: 14
+  strict_min_fit: 60
+  relaxed_min_fit: 50          # display floor for every other job
+  entry_fit_floor: 40          # intern/entry/junior roles asking <= 1 year, no years or track-record red flag
+  max_relaxations: 2           # a pick may use at most this many relaxations (labels)
+  allow_mid_stretch: false     # false: a role assessed as mid level (or an "II" / "Mid" title not asking ~2
+                               # years) is rejected instead of a "Stretch: mid level" pick; ~2 yrs stays L3
+
+# LLM scoring (M5). Secrets: ANTHROPIC_API_KEY, and CV_PATH (local file) or CV_MD (GitHub secret).
+llm:
+  enabled: true
+  model: claude-haiku-4-5
+  batch_size: 1                 # one job per call: batch neighbours changed scores (62 alone vs 52 in batches)
+  max_calls_per_run: 30         # hard cap per run (30 jobs max, including borderline re-scores)
+  max_jobs_per_bucket: {ai: 15, backend: 10}   # top jobs by rule score sent for scoring
+  max_generic_swe_per_day: 5    # aggregator jobs with generic, research or language titles, per Cairo day
+  max_board_llm_per_day: 15     # company-board jobs (any title), per Cairo day
+  borderline_margin: 5          # a pick with fit within 5 of 50 or 60 is scored once more; the lower fit is used
+  # Before every cap, jobs are ordered: junior markers in the title first, then newest published. Jobs a cap
+  # leaves out are deferred (not rejected) and scored on a later day.
+  high_salary_usd: 100000       # rubric: pay above this is evidence against entry level
+  max_description_chars: 3500
+  max_tokens: 3000
+  price_per_mtok: {input: 1.0, output: 5.0}   # Haiku 4.5, USD
+
+# apply_gate: what the board's own Apply button asks for (checked 2026-10-10 on public pages).
+#   none:         applying needs no account (a board link is fine when no employer link is found)
+#   free_account: Apply opens a sign-up page; a job without an employer link is labeled and ranked last
+#   paid:         Apply pushes a paid plan; the source is not fetched at all
+sources:
+  himalayas:
+    enabled: true
+    apply_gate: free_account  # Apply goes to a sign-up page; job pages return 403 to this client
+    base_url: https://himalayas.app/jobs/api/search
+    # Each query is merged and deduped by guid: Entry-level jobs open worldwide or to Egypt.
+    queries:
+      - {seniority: Entry-level, worldwide: "true", sort: recent}
+      - {seniority: Entry-level, country: Egypt, sort: recent}
+    max_pages: 25           # 20 jobs per page
+    delay_seconds: 1.0      # politeness delay between requests
+
+  remotive:                 # max ~4 calls/day; >2 per minute is blocked. Off: 0 picks in every run so far.
+    enabled: false
+    apply_gate: none          # free listings link straight to the employer ATS (paid plan only unlocks more jobs)
+    base_url: https://remotive.com/api/remote-jobs
+    # The free API exposes its whole public set (~17 jobs, total-job-count) in one call;
+    # category filters do not add jobs, so one unfiltered call per run.
+    queries:
+      - {}
+
+  remoteok:
+    enabled: true
+    apply_gate: paid          # Apply opens a "Remote OK Premium" upsell; /l/ apply redirect led back to the listing
+    base_url: https://remoteok.com/api
+
+  jobicy:                   # poll at most once per hour
+    enabled: true
+    apply_gate: free_account  # "Sign in or create a free account to continue to the employer's application"
+    base_url: https://jobicy.com/api/v2/remote-jobs
+    queries:
+      - {count: "100", industry: engineering}
+      - {count: "100", industry: data-science}
+    delay_seconds: 2.0
+
+  weworkremotely:
+    enabled: true
+    apply_gate: free_account  # Apply goes to a sign-up page; some RSS items carry "To apply: <employer url>"
+    urls:
+      - https://weworkremotely.com/categories/remote-programming-jobs.rss
+      - https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss
+      - https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss
+      - https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss
+    delay_seconds: 1.0
+
+  workingnomads:
+    enabled: true
+    apply_gate: none          # FAQ: no account needed; the job link redirects straight to the employer
+    base_url: https://www.workingnomads.com/api/exposed_jobs/
+
+  arbeitnow:                # TRIAL 2026-10-05 to 2026-10-19: disable if it never contributes a pick
+    enabled: true
+    apply_gate: none          # "company portal" link redirects to the employer ATS without an account
+    base_url: https://www.arbeitnow.com/api/job-board-api
+    queries:
+      - {remote: "true"}
+
+  # Curated company boards (M10). One request per board per run; jobs listed here are open now.
+  # Tier 1: remote locations name worldwide, EMEA or Egypt. Tier 2: mostly "Remote", rules and LLM decide.
+  greenhouse:
+    enabled: true
+    base_url: https://boards-api.greenhouse.io/v1/boards/{board}/jobs
+    delay_seconds: 1.0
+    boards:
+      canonical: Canonical            # tier 1
+      consensys: Consensys            # tier 1
+      brave: Brave                    # tier 1
+      gitlab: GitLab                  # tier 2
+      wikimedia: Wikimedia Foundation # tier 2
+      mozilla: Mozilla                # tier 2
+      lightningai: Lightning AI       # tier 2
+      stabilityai: Stability AI       # tier 2
+      dremio: Dremio                  # added 2026-10-10: recurring via We Work Remotely
+      tailscale: Tailscale            # added 2026-10-10: recurring via We Work Remotely
+      reddit: Reddit                  # added 2026-10-10: recurring via We Work Remotely
+
+  ashby:
+    enabled: true
+    base_url: https://api.ashbyhq.com/posting-api/job-board/{board}
+    delay_seconds: 1.0
+    boards:
+      supabase: Supabase              # tier 1
+      clickhouse: ClickHouse          # tier 1
+      posthog: PostHog                # tier 1
+      oyster: Oyster                  # tier 1
+      thndr: Thndr                    # tier 1 (Cairo office)
+      poolside: poolside              # added 2026-10-09: Remote (EMEA) engineering
+      runpod: RunPod                  # added 2026-10-09: Remote - EMEA engineering
+      livekit: LiveKit                # added 2026-10-09: EMEA remote engineering
+      cohere: Cohere                  # tier 2
+      elevenlabs: ElevenLabs          # tier 2
+      langchain: LangChain            # tier 2
+      n8n: n8n                        # tier 2
+      docker: Docker                  # tier 2
+      synthesia: Synthesia            # tier 2
+      andela: Andela                  # tier 2
+      stickermule: Sticker Mule       # added 2026-10-10: recurring via aggregators
+
+  lever:                      # added 2026-11-21: used only by local boards for now (see `local` below)
+    enabled: true
+    base_url: https://api.lever.co/v0/postings/{board}
+    delay_seconds: 1.0
+    boards: {}
+
+  workable:                   # added 2026-11-21: used only by local boards (see `local` below)
+    enabled: true
+    # The public endpoint from Workable's help center; it redirects once to apply.workable.com/api/v1/widget.
+    # One request per board per run. Job pages (/j/) and the cross-company search are never fetched (the apply
+    # link check skips workable.com). Terms checked 2026-11-21: no scraping or automated-access clause.
+    base_url: https://www.workable.com/api/accounts/{board}
+    delay_seconds: 1.0
+    boards: {}
+
+# "In Egypt" section: on-site or hybrid jobs in Egypt (a remote job open to Egypt stays in the remote section).
+# Picks are added on top of the quotas above, at most one job per company across both sections. On since
+# 2026-11-21. With `enabled: false` nothing below is used: the local boards are not fetched and the digest is
+# remote only; a manual dry run can then still try it: `jobdigest run --dry-run --local` (workflow input "local").
+local:
+  enabled: true
+  max_per_day: 2
+  max_llm_per_day: 5          # separate from llm.max_board_llm_per_day
+  max_age_days: 60            # local jobs (and every job on a board below) older than this are dropped
+  allow_mid_stretch: true     # local only: mid-level ("II") roles become "Stretch: mid level" picks
+  fit_floor: 40               # local only (remote keeps 50, or 40 for entry level); under 60 means "Lower match"
+  # Checked 2026-11-21 (robots.txt allows the API hosts). Thndr is already in ashby.boards above.
+  # Staffing agencies are left out: Workable "t63" (account named "Company", 511 jobs in unrelated fields, no employer named)
+  # and "robusta" (calls itself "a tech agency" serving clients; 69 of 87 posts are "Octopus by RTG" staff
+  # augmentation, many fixed-term contracts).
+  boards:
+    lever:
+      Yassir: Yassir
+      Bosta: Bosta
+      klivvr: Klivvr
+      incorta: Incorta
+    ashby:
+      chatbase: Chatbase
+    greenhouse:
+      tamara: Tamara
+    workable:
+      sumerge-1: Sumerge
+      mylo-btech: mylo
+      nawy-real-estate: Nawy
+      petroapp: PetroApp
+      integrant: Integrant
+      foodics: Foodics
+      lucidya: Lucidya
+      bask-health-1: Bask Health
+      cequens: CEQUENS
+      partner-one-capital: Partner One
+
+# Live check of apply links before sending (M7): dead links are dropped and replaced by the next candidate.
+links:
+  enabled: true
+  timeout_seconds: 8            # per link
+  budget_seconds: 45            # all links in a run; a slow site cannot block the run
+  resolve: true                 # read public listing pages of picks for a direct employer link
+  resolve_budget_seconds: 40
+  resolve_delay_seconds: 2      # pause between requests to the same host
+
+http:
+  timeout_seconds: 20
+  attempts: 3

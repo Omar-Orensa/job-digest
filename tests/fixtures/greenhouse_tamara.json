@@ -1,0 +1,55 @@
+{
+  "jobs": [
+    {
+      "id": 101,
+      "title": "Backend Engineer II",
+      "location": {
+        "name": "Cairo, Egypt"
+      },
+      "offices": [],
+      "absolute_url": "https://job-boards.greenhouse.io/tamara/jobs/101",
+      "first_published": "2026-10-02T09:00:00Z",
+      "updated_at": "2026-10-02T09:00:00Z",
+      "departments": [
+        {
+          "name": "Engineering"
+        }
+      ],
+      "content": "&lt;p&gt;Work on-site in our Cairo office. Python, SQL, Docker.&lt;/p&gt;"
+    },
+    {
+      "id": 102,
+      "title": "Junior API Developer",
+      "location": {
+        "name": "Egypt"
+      },
+      "offices": [],
+      "absolute_url": "https://job-boards.greenhouse.io/tamara/jobs/102",
+      "first_published": "2026-10-02T09:00:00Z",
+      "updated_at": "2026-10-02T09:00:00Z",
+      "departments": [
+        {
+          "name": "Engineering"
+        }
+      ],
+      "content": "&lt;p&gt;A remote role for people living in Egypt. Python and FastAPI.&lt;/p&gt;"
+    },
+    {
+      "id": 103,
+      "title": "Junior Backend Engineer",
+      "location": {
+        "name": "Berlin"
+      },
+      "offices": [],
+      "absolute_url": "https://job-boards.greenhouse.io/tamara/jobs/103",
+      "first_published": "2026-10-02T09:00:00Z",
+      "updated_at": "2026-10-02T09:00:00Z",
+      "departments": [
+        {
+          "name": "Engineering"
+        }
+      ],
+      "content": "&lt;p&gt;Hybrid, three days a week in the office.&lt;/p&gt;"
+    }
+  ]
+}

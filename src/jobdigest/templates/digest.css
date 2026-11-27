@@ -1,0 +1,30 @@
+@page { size: A4; margin: 14mm 14mm 16mm; }
+body { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; font-size: 9.5pt; color: #1d2330; line-height: 1.35; }
+header { border-bottom: 2px solid #2f5fd0; margin-bottom: 8px; }
+h1 { font-size: 17pt; margin: 0 0 2px; }
+.meta { color: #5a6475; margin: 0 0 6px; }
+h2 { font-size: 12pt; margin: 12px 0 6px; color: #2f5fd0; }
+h2 .count { font-size: 9pt; color: #5a6475; font-weight: normal; }
+.empty { color: #8a5a00; font-style: italic; }
+.card { border: 1px solid #d5dbe6; border-radius: 6px; padding: 6px 10px; margin-bottom: 7px; page-break-inside: avoid; }
+.title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+h3 { font-size: 11pt; margin: 0; }
+.label { font-size: 8pt; background: #fff1d6; color: #8a5a00; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.company { margin: 1px 0 4px; font-weight: bold; color: #3b4456; }
+.labels { margin: 0 0 4px; }
+.tag { font-size: 8pt; background: #eef1f6; color: #4a5568; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.score { font-size: 8pt; color: #5a6475; white-space: nowrap; }
+.quote { color: #5a6475; font-style: italic; }
+.watch { color: #8a2d00; }
+.facts { border-collapse: collapse; width: 100%; }
+.facts th { text-align: left; vertical-align: top; width: 70px; color: #5a6475; font-weight: normal; padding: 1px 6px 1px 0; }
+.facts td { padding: 1px 0; }
+.muted { color: #8a93a3; }
+a { color: #2f5fd0; }
+.apply { margin: 5px 0 0; }
+.button { display: inline-block; background: #2f5fd0; color: #fff; text-decoration: none; font-weight: bold; padding: 4px 16px; border-radius: 4px; }
+.url { margin-left: 6px; font-size: 7.5pt; word-break: break-all; }
+.direct { margin-left: 6px; font-size: 7.5pt; font-weight: bold; color: #1a7f37; }
+.contents { margin: 4px 0 4px 18px; padding: 0; font-size: 9pt; }
+.contents li { margin: 1px 0; }
+.tip { margin: 4px 0 8px; font-size: 8pt; color: #5a6475; }

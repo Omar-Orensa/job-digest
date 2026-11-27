@@ -1,0 +1,27 @@
+# Secrets and private data: never commit
+.env
+.env.*
+!.env.example
+private/
+cv.*
+CV.*
+*.cv.*
+*_cv.*
+*-cv.*
+*_CV.*
+*-CV.*
+resume*
+Resume*
+
+# Generated output
+out/
+# Workflow artifacts downloaded into the repo root (gh run download): digest-<run id>/, state-<run id>/
+/digest-*/
+/state-*/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/

@@ -1,0 +1,38 @@
+{
+  "data": [
+    {
+      "slug": "sigma-ml",
+      "company_name": "Sigma GmbH",
+      "title": "Machine Learning Engineer (m/w/d)",
+      "description": "<p>Vor Ort.</p>",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/sigma/sigma-ml",
+      "tags": [],
+      "job_types": [
+        "full time"
+      ],
+      "location": "Munich",
+      "created_at": 1791104400
+    },
+    {
+      "slug": "tau-backend",
+      "company_name": "Tau GmbH",
+      "title": "Backend Developer",
+      "description": "<p>Remote within Germany.</p>",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/tau/tau-backend",
+      "tags": [],
+      "job_types": [
+        "full time"
+      ],
+      "location": "Berlin",
+      "created_at": 1791018000
+    }
+  ],
+  "links": {
+    "next": null
+  },
+  "meta": {
+    "terms": "fixture"
+  }
+}

@@ -1,0 +1,146 @@
+name: digest
+
+# Scheduled runs use schedule_mode from config/settings.yaml: "dry-run" (PDF and candidates.csv as an artifact,
+# no email) or "send" (email the digest as soon as it is built). Manual runs pick a mode below; "test-send" emails
+# one real digest right away. Every send is limited to one digest email per Cairo date (src/jobdigest/timeguard.py).
+on:
+  schedule:
+    # GitHub supports an IANA timezone next to cron, so Egypt's summer-time changes are handled by GitHub;
+    # src/jobdigest/timeguard.py re-checks the Cairo date (the first trigger of the date builds, and in send mode
+    # emails, the digest whenever it starts; there is no time window) and records how many minutes late it was.
+    - cron: "35 11 * * *"        # main run, off the top of the hour (scheduled runs can be delayed)
+      timezone: "Africa/Cairo"
+    - cron: "5 12 * * *"         # backup: does nothing if the main run already finished today
+      timezone: "Africa/Cairo"
+    # Experiment (Cairo-timezone runs started 6.5 to 9.5 hours late): the same slots as plain UTC lines, no
+    # timezone key. 11:35 and 12:05 Cairo while Egypt is on summer time (UTC+3), 10:35 and 11:05 in winter.
+    # Whichever trigger starts first builds the digest; the others skip (once per Cairo date).
+    - cron: "35 8 * * *"
+    - cron: "5 9 * * *"
+  workflow_dispatch:             # manual run from the Actions tab (no once-per-date run check; still one email a date)
+    inputs:
+      mode:
+        description: "dry-run: PDF artifact only. test-send: email one real digest now (skipped if one went out today)."
+        type: choice
+        options: [dry-run, test-send]
+        default: dry-run
+      local:
+        description: "dry-run only: turn on the In Egypt section for this run (ignored for test-send)."
+        type: boolean
+        default: false
+
+permissions:
+  contents: write                # commit state/ back to the repo
+
+concurrency:
+  group: digest
+  cancel-in-progress: false      # never two runs at once, never cancel a running digest
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75          # a run takes a few minutes; nothing waits for a set time
+    steps:
+      - name: Note the start time      # first step, so setup time does not count as lateness
+        run: echo "RUN_STARTED=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_ENV"
+      # Check out the branch tip, not the event's commit: a queued backup run must see the state (sent.jsonl)
+      # that the main run pushed after this run was triggered.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97   # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install WeasyPrint system libraries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core
+      - run: pip install -e .
+
+      - name: Choose the mode
+        id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ inputs.mode }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            mode=$(python -c "from pathlib import Path; from jobdigest.config import load_settings; print(load_settings(Path('config')).schedule_mode)")
+          elif [ "$INPUT" = "test-send" ]; then
+            mode=send
+          else
+            mode=dry-run
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "mode: $mode"
+
+      - name: Build the digest (and send it in send mode)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CV_MD: ${{ secrets.CV_MD }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          # Gmail secrets reach the run only in send mode; a dry run gets empty values and cannot email.
+          GMAIL_ADDRESS: ${{ steps.mode.outputs.mode == 'send' && secrets.GMAIL_ADDRESS || '' }}
+          GMAIL_APP_PASSWORD: ${{ steps.mode.outputs.mode == 'send' && secrets.GMAIL_APP_PASSWORD || '' }}
+          DIGEST_TO: ${{ steps.mode.outputs.mode == 'send' && secrets.DIGEST_TO || '' }}
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ steps.mode.outputs.mode }}
+          SCHEDULE: ${{ github.event.schedule }}   # the cron line that fired
+          LOCAL: ${{ inputs.local }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            # once per Cairo date, lateness on the summary page; a send emails as soon as the digest is built
+            python -m jobdigest run "--$MODE" --scheduled --cron "$SCHEDULE" --started "$RUN_STARTED"
+          elif [ "$MODE" = "dry-run" ] && [ "$LOCAL" = "true" ]; then
+            python -m jobdigest run --dry-run --local   # manual dry run with the In Egypt section on
+          else
+            python -m jobdigest run "--$MODE"
+          fi
+
+      - name: Upload the PDF and out/
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: digest-${{ github.run_id }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: ignore   # a skipped run writes only out/skip.txt (the reason)
+
+      - name: Upload state/
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: state-${{ github.run_id }}
+          path: state/
+          retention-days: 7
+
+      # Pushes made with GITHUB_TOKEN never start new workflow runs, and this workflow has no push trigger,
+      # so the bot's own commits cannot loop. "[skip ci]" and tests.yml's paths-ignore also skip the tests.
+      # sent.jsonl is only ever written by a send-mode run.
+      - name: Commit state
+        if: always()
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in runs.jsonl score_cache.jsonl apply_links.jsonl sent.jsonl; do
+            if [ -f "state/$f" ]; then git add "state/$f"; fi
+          done
+          if git diff --cached --quiet; then echo "state unchanged"; exit 0; fi
+          git commit -m "state: ${MODE:-dry-run} $(TZ=Africa/Cairo date +%F) [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            echo "push attempt $attempt failed"; sleep $((attempt * 10))
+          done
+          echo "::error::state push failed 3 times; the state artifact of this run has the files"
+          exit 1
+
+      # Any failed step above in send mode (build, email, state push). GitHub also emails about failed runs.
+      - name: Email a failure alert
+        if: failure() && steps.mode.outputs.mode == 'send'
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python -m jobdigest alert "The digest workflow failed. Log and artifacts: $RUN_URL"

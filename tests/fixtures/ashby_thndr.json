@@ -1,0 +1,56 @@
+{
+  "jobs": [
+    {
+      "id": "a-1",
+      "title": "Junior Backend Engineer",
+      "location": "Cairo Office",
+      "secondaryLocations": [],
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "employmentType": "FullTime",
+      "publishedAt": "2026-10-03T09:00:00+00:00",
+      "jobUrl": "https://jobs.ashbyhq.com/thndr/a-1",
+      "applyUrl": "https://jobs.ashbyhq.com/thndr/a-1/application",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Egypt",
+          "addressLocality": "Cairo"
+        }
+      },
+      "isListed": true,
+      "compensation": {
+        "compensationTierSummary": null
+      },
+      "department": "Engineering",
+      "team": "Payments",
+      "descriptionPlain": "Build Python and FastAPI services."
+    },
+    {
+      "id": "a-2",
+      "title": "Backend Engineer",
+      "location": "EMEA",
+      "secondaryLocations": [],
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "employmentType": "FullTime",
+      "publishedAt": "2026-10-03T09:00:00+00:00",
+      "jobUrl": "https://jobs.ashbyhq.com/thndr/a-2",
+      "applyUrl": "https://jobs.ashbyhq.com/thndr/a-2/application",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany"
+        }
+      },
+      "isListed": true,
+      "descriptionPlain": "APIs."
+    },
+    {
+      "id": "a-3",
+      "title": "Hidden Role",
+      "location": "Remote",
+      "isListed": false,
+      "publishedAt": "2026-10-03T09:00:00+00:00",
+      "jobUrl": "https://jobs.ashbyhq.com/thndr/a-3"
+    }
+  ]
+}

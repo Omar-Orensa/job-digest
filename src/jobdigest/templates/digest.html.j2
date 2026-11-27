@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job digest {{ digest_date }}</title>
+<style>{{ css|safe }}</style>
+</head>
+<body>
+<header>
+  <h1>{% if local_on %}Job digest{% else %}Remote job digest{% endif %}</h1>
+  <p class="meta">{{ digest_date }} &middot; {{ total }} job{{ "" if total == 1 else "s" }} today &middot; junior AI/ML and backend roles {% if local_on %}in Egypt and remote roles {% endif %}open to Egypt</p>
+  <ol class="contents">
+  {% for section in sections %}{% for item in section["items"] %}
+    <li><a href="#job{{ item.n }}">{{ item.job.title }}</a>, {{ item.job.company }} <span class="muted">({{ item.marker }})</span> &middot; <a href="{{ item.job.apply_url }}">apply</a></li>
+  {% endfor %}{% endfor %}
+  </ol>
+  <p class="tip">Tip: the free Simplify browser extension can autofill application forms. This digest never applies for you. An Apply link marked &ldquo;Direct employer link&rdquo; opens the employer&rsquo;s own application page; any other Apply link opens the job board listing. The board name next to &ldquo;Posted&rdquo; always links to the original listing.</p>
+</header>
+
+{% for section in sections %}
+<section>
+  <h2>{{ section.label }} <span class="count">{{ section.count }} job{{ "" if section.count == 1 else "s" }}</span></h2>
+  {% if not section["items"] %}
+  <p class="empty">{{ section.empty }}</p>
+  {% endif %}
+  {% for item in section["items"] %}
+  {% set job = item.job %}{% set cand = item.cand %}
+  <article class="card" id="job{{ item.n }}">
+    <div class="title-row">
+      <h3>{{ item.n }}. {{ job.title }}</h3>
+      <span class="score">score {{ cand.final_score }}</span>
+    </div>
+    <p class="company">{{ job.company }}</p>
+    {% if cand.labels or item.long_open or cand.link_status == "unverified" or job.needs_account %}<p class="labels">{% for label in cand.labels %}<span class="label">{{ label }}</span> {% endfor %}{% if item.long_open %}<span class="tag">Long-open posting</span> {% endif %}{% if cand.link_status == "unverified" %}<span class="tag">Link not verified</span> {% endif %}{% if job.needs_account %}<span class="tag">Board link, free account may be required</span>{% endif %}</p>{% endif %}
+    <table class="facts">
+      <tr><th>Posted</th><td>{% if job.direct_apply %}Open on the company site since {{ job.posted_at.strftime("%Y-%m-%d") }}{% else %}{{ job.posted_at.strftime("%Y-%m-%d") }} ({{ item.age }}){% endif %} via <a href="{{ job.listing_url }}">{{ job.source }}</a></td></tr>
+      <tr><th>Location</th><td>{% if item.local %}{{ item.location }} ({{ workplace[job.workplace] }}){% else %}{% if item.show_eligibility %}{{ eligibility.get(cand.eligibility, "Not checked") }}{% if item.location %}: {% endif %}{% endif %}{{ item.location }}{% if job.timezone_raw %}; timezones {{ job.timezone_raw }}{% endif %}{% if cand.eligibility_quote %}<br><span class="quote">&ldquo;{{ cand.eligibility_quote }}&rdquo;</span>{% endif %}{% endif %}</td></tr>
+      <tr><th>Type</th><td>{{ job.employment_type_raw or "Not stated" }}{% if job.workplace in workplace %} &middot; {{ workplace[job.workplace] }}{% endif %}{% if job.seniority_raw %} &middot; {{ job.seniority_raw }}{% endif %}{% if cand.assessment %} &middot; assessed as {{ cand.assessment.seniority }}{% endif %}{% if cand.min_years == 0 %} &middot; no experience required{% elif cand.min_years is not none %} &middot; asks {{ cand.min_years }} year{{ "" if cand.min_years == 1 else "s" }} of experience{% endif %}</td></tr>
+      {% if job.salary_text %}<tr><th>Salary</th><td>{{ job.salary_text }}</td></tr>{% endif %}
+      {% if cand.assessment %}
+      <tr><th>Why</th><td>{% if cand.assessment.skills_matched %}Matches your CV: {{ cand.assessment.skills_matched|join(", ") }}.{% else %}No verified skill match with your CV.{% endif %} <span class="muted">Fit {{ cand.fit_score }}/100.</span></td></tr>
+      {% set required, preferred = cand.assessment.skills_missing_required, cand.assessment.skills_missing_preferred %}
+      {% if required or preferred %}<tr><th>Gaps</th><td>{% if required %}Required: {{ required|join(", ")|no_em_dash }}.{% endif %}{% if required and preferred %} {% endif %}{% if preferred %}Nice to have: {{ preferred|join(", ")|no_em_dash }}.{% endif %}</td></tr>{% endif %}
+      {% if item.watch_out %}<tr><th>Watch out</th><td class="watch">{{ item.watch_out|join("; ")|no_em_dash }}</td></tr>{% endif %}
+      {% else %}
+      <tr><th>Why</th><td>{% if cand.matched_skills %}Matches your skills: {{ cand.matched_skills|join(", ") }}.{% else %}No direct skill keyword match.{% endif %} <span class="muted">Not AI-scored.</span></td></tr>
+      {% endif %}
+    </table>
+    <p class="apply"><a class="button" href="{{ job.apply_url }}">Apply</a> {% if job.apply_resolved %}<span class="direct">Direct employer link</span> {% endif %}<a class="url" href="{{ job.apply_url }}">{{ job.apply_url }}</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+</body>
+</html>
