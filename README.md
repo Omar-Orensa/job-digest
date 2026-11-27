@@ -1,4 +1,4 @@
-# jobdigest
+# job-digest
 
 An automated pipeline that emails me a daily PDF of up to 5 new junior remote jobs (3 AI/ML and 2 backend) that are open to candidates in Egypt, each scored against my CV by an LLM and linked straight to the employer's apply page.
 
